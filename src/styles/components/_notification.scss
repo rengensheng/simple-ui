@@ -2,17 +2,25 @@
 // Notification 消息通知组件样式 - 居右上
 // ===========================================
 
-.fl-notification {
+// 通知容器
+.fl-notification-container {
   position: fixed;
+  top: 40px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 9998;
+}
+
+.fl-notification {
   width: 340px;
   background: #fff;
   border-radius: var(--fl-radius-lg);
   box-shadow: 
     0 8px 20px rgba(0, 0, 0, 0.12),
     0 4px 10px rgba(0, 0, 0, 0.08);
-  z-index: 9998;
   overflow: hidden;
-  transition: all 0.3s ease;
 
   // 类型边框色
   &--info {
@@ -99,7 +107,7 @@
   }
 }
 
-// 动画 - 右侧滑入
+// 动画
 .fl-notification-slide-enter-active {
   animation: fl-notification-enter 0.3s ease;
 }
@@ -127,39 +135,5 @@
   to {
     opacity: 0;
     transform: translateX(100%);
-  }
-}
-
-// 左侧位置动画
-.fl-notification--top-left,
-.fl-notification--bottom-left {
-  .fl-notification-slide-enter-active {
-    animation: fl-notification-enter-left 0.3s ease;
-  }
-
-  .fl-notification-slide-leave-active {
-    animation: fl-notification-leave-left 0.3s ease;
-  }
-}
-
-@keyframes fl-notification-enter-left {
-  from {
-    opacity: 0;
-    transform: translateX(-100%);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes fl-notification-leave-left {
-  from {
-    opacity: 1;
-    transform: translateX(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateX(-100%);
   }
 }

@@ -38,9 +38,7 @@ const props = withDefaults(defineProps<MessageProps>(), {
   message: '',
   type: 'info',
   duration: 3000,
-  showClose: false,
-  center: true,
-  offset: 20
+  showClose: false
 })
 
 const emit = defineEmits<{
@@ -54,8 +52,7 @@ let timer: ReturnType<typeof setTimeout> | null = null
 const messageClass = computed(() => {
   return classNames(
     'fl-message',
-    `fl-message--${props.type}`,
-    props.center && 'fl-message--center'
+    `fl-message--${props.type}`
   )
 })
 

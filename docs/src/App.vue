@@ -306,8 +306,29 @@
       <!-- Feedback -->
       <section id="feedback" class="docs-section">
         <h2>反馈组件</h2>
-        <p class="section-desc">Modal、Tooltip、Progress、Spinner 等反馈组件</p>
+        <p class="section-desc">Message、Notification、Modal、Tooltip、Progress、Spinner 等反馈组件</p>
         
+
+        <div class="demo-block">
+          <h3>Message 消息提示（居上中）</h3>
+          <div class="btn-group">
+            <FlButton type="primary" @click="showMessageInfo">Info 消息</FlButton>
+            <FlButton type="success" @click="showMessageSuccess">Success 消息</FlButton>
+            <FlButton type="warning" @click="showMessageWarning">Warning 消息</FlButton>
+            <FlButton type="danger" @click="showMessageDanger">Danger 消息</FlButton>
+          </div>
+        </div>
+
+        <div class="demo-block">
+          <h3>Notification 消息通知（居右上）</h3>
+          <div class="btn-group">
+            <FlButton type="primary" @click="showNotificationInfo">Info 通知</FlButton>
+            <FlButton type="success" @click="showNotificationSuccess">Success 通知</FlButton>
+            <FlButton type="warning" @click="showNotificationWarning">Warning 通知</FlButton>
+            <FlButton type="danger" @click="showNotificationDanger">Danger 通知</FlButton>
+          </div>
+        </div>
+
         <div class="demo-block">
           <h3>Modal 弹窗</h3>
           <FlButton type="primary" @click="showModal = true">打开弹窗</FlButton>
@@ -624,6 +645,19 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import { Message, Notification } from '../../src'
+
+// Message 消息提示
+const showMessageInfo = () => Message.info('这是一条信息提示')
+const showMessageSuccess = () => Message.success('操作成功！')
+const showMessageWarning = () => Message.warning('请注意！这是一条警告')
+const showMessageDanger = () => Message.danger('操作失败，请重试')
+
+// Notification 消息通知
+const showNotificationInfo = () => Notification.info('系统通知', '您有一条新的系统消息')
+const showNotificationSuccess = () => Notification.success('提交成功', '您的数据已成功提交到服务器')
+const showNotificationWarning = () => Notification.warning('存储空间不足', '您的存储空间即将耗尽，请及时清理')
+const showNotificationDanger = () => Notification.danger('系统错误', '服务器响应异常，请联系管理员')
 
 // 输入框值
 const inputValue = ref('')

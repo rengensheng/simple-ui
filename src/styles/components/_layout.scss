@@ -1,3 +1,5 @@
+@use "sass:math";
+
 // ===========================================
 // Layout 布局组件样式 - Fluent Design 风格
 // ===========================================
@@ -161,22 +163,22 @@
   // 基础列宽 (24栅格系统)
   @for $i from 1 through 24 {
     &--#{$i} {
-      flex: 0 0 percentage($i / 24);
-      max-width: percentage($i / 24);
+      flex: 0 0 math.percentage(math.div($i, 24));
+      max-width: math.percentage(math.div($i, 24));
     }
 
     &--offset-#{$i} {
-      margin-left: percentage($i / 24);
+      margin-left: math.percentage(math.div($i, 24));
     }
 
     &--push-#{$i} {
       position: relative;
-      left: percentage($i / 24);
+      left: math.percentage(math.div($i, 24));
     }
 
     &--pull-#{$i} {
       position: relative;
-      right: percentage($i / 24);
+      right: math.percentage(math.div($i, 24));
     }
   }
 
@@ -203,8 +205,8 @@
 @media (max-width: 575px) {
   @for $i from 0 through 24 {
     .fl-col--xs-#{$i} {
-      flex: 0 0 percentage($i / 24);
-      max-width: percentage($i / 24);
+      flex: 0 0 math.percentage(math.div($i, 24));
+      max-width: math.percentage(math.div($i, 24));
     }
   }
   .fl-col--xs-0 {
@@ -216,8 +218,8 @@
 @media (min-width: 576px) {
   @for $i from 0 through 24 {
     .fl-col--sm-#{$i} {
-      flex: 0 0 percentage($i / 24);
-      max-width: percentage($i / 24);
+      flex: 0 0 math.percentage(math.div($i, 24));
+      max-width: math.percentage(math.div($i, 24));
     }
   }
   .fl-col--sm-0 {
@@ -229,8 +231,8 @@
 @media (min-width: 768px) {
   @for $i from 0 through 24 {
     .fl-col--md-#{$i} {
-      flex: 0 0 percentage($i / 24);
-      max-width: percentage($i / 24);
+      flex: 0 0 math.percentage(math.div($i, 24));
+      max-width: math.percentage(math.div($i, 24));
     }
   }
   .fl-col--md-0 {
@@ -242,8 +244,8 @@
 @media (min-width: 992px) {
   @for $i from 0 through 24 {
     .fl-col--lg-#{$i} {
-      flex: 0 0 percentage($i / 24);
-      max-width: percentage($i / 24);
+      flex: 0 0 math.percentage(math.div($i, 24));
+      max-width: math.percentage(math.div($i, 24));
     }
   }
   .fl-col--lg-0 {
@@ -255,8 +257,8 @@
 @media (min-width: 1200px) {
   @for $i from 0 through 24 {
     .fl-col--xl-#{$i} {
-      flex: 0 0 percentage($i / 24);
-      max-width: percentage($i / 24);
+      flex: 0 0 math.percentage(math.div($i, 24));
+      max-width: math.percentage(math.div($i, 24));
     }
   }
   .fl-col--xl-0 {

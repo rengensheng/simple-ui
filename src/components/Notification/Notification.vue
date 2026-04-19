@@ -1,6 +1,6 @@
 <template>
   <Transition name="fl-notification-slide" @after-leave="onAfterLeave">
-    <div v-if="visible" :class="notificationClass" :style="notificationStyle">
+    <div v-if="visible" :class="notificationClass">
       <div class="fl-notification__header">
         <span class="fl-notification__icon">
           <svg v-if="type === 'success'" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
@@ -37,7 +37,7 @@
 <script setup lang="ts">
 import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
 import type { NotificationProps } from '../../types'
-import { classNames, addUnit } from '../../utils'
+import { classNames } from '../../utils'
 
 const props = withDefaults(defineProps<NotificationProps>(), {
   title: '',
@@ -45,7 +45,6 @@ const props = withDefaults(defineProps<NotificationProps>(), {
   type: 'info',
   duration: 4500,
   position: 'top-right',
-  offset: 20,
   showClose: true
 })
 
@@ -60,18 +59,8 @@ let timer: ReturnType<typeof setTimeout> | null = null
 const notificationClass = computed(() => {
   return classNames(
     'fl-notification',
-    `fl-notification--${props.type}`,
-    `fl-notification--${props.position}`
+    `fl-notification--${props.type}`
   )
-})
-
-const notificationStyle = computed(() => {
-  const horizontal = props.position.includes('right') ? 'right' : 'left'
-  const vertical = props.position.includes('top') ? 'top' : 'bottom'
-  return {
-    [horizontal]: addUnit(20),
-    [vertical]: addUnit(props.offset)
-  }
 })
 
 const startTimer = () => {

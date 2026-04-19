@@ -46,6 +46,8 @@ import { Main } from './components/Main'
 import { Footer } from './components/Footer'
 import { Row } from './components/Row'
 import { Col } from './components/Col'
+import { Message } from './components/Message'
+import { Notification } from './components/Notification'
 
 // 导出类型
 export * from './types'
@@ -172,5 +174,7 @@ export {
   Main,
   Footer,
   Row,
-  Col
+  Col,
+  Message,
+  Notification
 }

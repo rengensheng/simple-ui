@@ -1,6 +1,6 @@
 <template>
-  <div :class="dropdownClass" ref="dropdownRef">
-    <div class="fl-dropdown__trigger" @click="handleTriggerClick" @mouseenter="handleMouseEnter" @mouseleave="handleMouseLeave">
+  <div :class="dropdownClass" ref="dropdownRef" @mouseenter="handleMouseEnter" @mouseleave="handleMouseLeave">
+    <div class="fl-dropdown__trigger" @click="handleTriggerClick">
       <slot />
     </div>
     <div v-if="isOpen" class="fl-dropdown__menu">

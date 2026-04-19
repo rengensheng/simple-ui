@@ -2,11 +2,20 @@
 // Message 消息提示组件样式 - 居上中
 // ===========================================
 
-.fl-message {
+// 消息容器 - 居上中，自动堆叠
+.fl-message-container {
   position: fixed;
-  top: 0;
+  top: 40px;
   left: 50%;
   transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  z-index: 9999;
+}
+
+.fl-message {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -17,7 +26,6 @@
     0 4px 12px rgba(0, 0, 0, 0.15),
     0 2px 6px rgba(0, 0, 0, 0.1);
   font-size: 14px;
-  z-index: 9999;
   min-width: 280px;
   max-width: 400px;
   transition: all 0.3s ease;
@@ -76,12 +84,6 @@
       color: var(--fl-gray-600);
     }
   }
-
-  // 居中样式
-  &--center {
-    justify-content: center;
-    text-align: center;
-  }
 }
 
 // 动画
@@ -96,21 +98,21 @@
 @keyframes fl-message-enter {
   from {
     opacity: 0;
-    transform: translateX(-50%) translateY(-20px);
+    transform: translateY(-20px);
   }
   to {
     opacity: 1;
-    transform: translateX(-50%) translateY(0);
+    transform: translateY(0);
   }
 }
 
 @keyframes fl-message-leave {
   from {
     opacity: 1;
-    transform: translateX(-50%) translateY(0);
+    transform: translateY(0);
   }
   to {
     opacity: 0;
-    transform: translateX(-50%) translateY(-20px);
+    transform: translateY(-20px);
   }
 }

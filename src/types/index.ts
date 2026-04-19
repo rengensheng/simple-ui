@@ -524,3 +524,45 @@ export interface ColProps extends BaseProps {
   xl?: number
   tag?: string
 }
+
+// ===========================================
+// Message 消息提示类型
+// ===========================================
+export type MessageType = 'info' | 'success' | 'warning' | 'danger'
+
+export interface MessageProps extends BaseProps {
+  message: string
+  type?: MessageType
+  duration?: number
+  showClose?: boolean
+  center?: boolean
+  offset?: number
+}
+
+export interface MessageInstance {
+  id?: string
+  close?: () => void
+  $el?: HTMLElement
+}
+
+// ===========================================
+// Notification 消息通知类型
+// ===========================================
+export type NotificationPosition = 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'
+
+export interface NotificationProps extends BaseProps {
+  title: string
+  message?: string
+  type?: MessageType
+  duration?: number
+  position?: NotificationPosition
+  offset?: number
+  showClose?: boolean
+}
+
+export interface NotificationInstance {
+  id?: string
+  position?: string
+  close?: () => void
+  $el?: HTMLElement
+}

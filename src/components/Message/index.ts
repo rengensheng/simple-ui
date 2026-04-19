@@ -1,29 +1,43 @@
-import { createApp, h, ref } from 'vue'
+import { createApp, h } from 'vue'
 import MessageComponent from './Message.vue'
-import type { MessageProps, MessageType, MessageInstance } from '../../types'
+import type { MessageProps, MessageInstance } from '../../types'
 
-// 消息队列
-const messages = ref<MessageInstance[]>([])
+// 消息容器
+let messageContainer: HTMLElement | null = null
 let seed = 0
+
+// 获取或创建容器
+const getContainer = (): HTMLElement => {
+  if (!messageContainer) {
+    messageContainer = document.createElement('div')
+    messageContainer.className = 'fl-message-container'
+    document.body.appendChild(messageContainer)
+  }
+  return messageContainer
+}
 
 // 创建消息
 const createMessage = (options: MessageProps): MessageInstance => {
   const id = `message_${seed++}`
   const container = document.createElement('div')
   container.id = id
-  document.body.appendChild(container)
+  getContainer().appendChild(container)
 
   const app = createApp({
     render() {
       return h(MessageComponent, {
         ...options,
-        offset: calculateOffset(),
         onClose: () => {
           closeMessage(instance)
         },
         onDestroy: () => {
           app.unmount()
           container.remove()
+          // 如果容器为空，移除容器
+          if (messageContainer && messageContainer.children.length === 0) {
+            messageContainer.remove()
+            messageContainer = null
+          }
         }
       })
     }
@@ -31,28 +45,13 @@ const createMessage = (options: MessageProps): MessageInstance => {
 
   const instance = app.mount(container) as unknown as MessageInstance
   instance.id = id
-  
-  // 存储实例以计算偏移
-  messages.value.push(instance)
 
   return instance
 }
 
-// 计算偏移量
-const calculateOffset = (): number => {
-  let offset = 20
-  messages.value.forEach((msg) => {
-    offset += (msg.$el?.offsetHeight || 40) + 16
-  })
-  return offset
-}
-
 // 关闭消息
 const closeMessage = (instance: MessageInstance) => {
-  const index = messages.value.findIndex((msg) => msg.id === instance.id)
-  if (index > -1) {
-    messages.value.splice(index, 1)
-  }
+  // 不需要额外处理，组件自己会销毁
 }
 
 // Message 服务函数
@@ -64,23 +63,24 @@ const Message = (options: MessageProps | string): MessageInstance => {
 }
 
 // 快捷方法
-Message.success = (message: string, options?: Partial<MessageProps>) => 
+Message.success = (message: string, options?: Partial<MessageProps>) =>
   Message({ ...options, message, type: 'success' })
 
-Message.warning = (message: string, options?: Partial<MessageProps>) => 
+Message.warning = (message: string, options?: Partial<MessageProps>) =>
   Message({ ...options, message, type: 'warning' })
 
-Message.danger = (message: string, options?: Partial<MessageProps>) => 
+Message.danger = (message: string, options?: Partial<MessageProps>) =>
   Message({ ...options, message, type: 'danger' })
 
-Message.info = (message: string, options?: Partial<MessageProps>) => 
+Message.info = (message: string, options?: Partial<MessageProps>) =>
   Message({ ...options, message, type: 'info' })
 
 Message.closeAll = () => {
-  messages.value.forEach((instance) => {
-    instance.close?.()
-  })
-  messages.value = []
+  if (messageContainer) {
+    messageContainer.innerHTML = ''
+    messageContainer.remove()
+    messageContainer = null
+  }
 }
 
 export default Message
