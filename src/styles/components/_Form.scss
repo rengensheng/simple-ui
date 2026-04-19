@@ -1,0 +1,82 @@
+// ===========================================
+// Form 组件样式
+// ===========================================
+
+.fl-form {
+  display: block;
+  width: 100%;
+
+  &--inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--fl-spacing-md);
+  }
+
+  &--label-left {
+    .fl-form-item {
+      flex-direction: row;
+    }
+  }
+
+  &--label-right {
+    .fl-form-item {
+      flex-direction: row;
+    }
+    .fl-form-item__label {
+      text-align: right;
+    }
+  }
+
+  &--label-top {
+    .fl-form-item {
+      flex-direction: column;
+    }
+    .fl-form-item__label {
+      text-align: left;
+      margin-bottom: var(--fl-spacing-xs);
+    }
+  }
+}
+
+.fl-form-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: var(--fl-spacing-lg);
+
+  &--inline {
+    display: inline-flex;
+    margin-bottom: 0;
+  }
+
+  &--error {
+    .fl-form-item__label {
+      color: var(--fl-danger-500);
+    }
+  }
+
+  &__label {
+    display: inline-flex;
+    align-items: center;
+    font-size: var(--fl-font-size-base);
+    color: var(--fl-gray-700);
+    line-height: var(--fl-line-height-base);
+    flex-shrink: 0;
+  }
+
+  &__required {
+    color: var(--fl-danger-500);
+    margin-right: var(--fl-spacing-xs);
+  }
+
+  &__content {
+    flex: 1;
+    position: relative;
+  }
+
+  &__error {
+    font-size: var(--fl-font-size-xs);
+    color: var(--fl-danger-500);
+    margin-top: var(--fl-spacing-xs);
+  }
+}

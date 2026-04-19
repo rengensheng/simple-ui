@@ -1,0 +1,183 @@
+// ===========================================
+// Input 组件样式
+// ===========================================
+
+.fl-input {
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  position: relative;
+
+  // 尺寸变体
+  &--xs {
+    .fl-input__inner {
+      height: var(--fl-size-xs);
+      padding: 0 var(--fl-spacing-sm);
+      font-size: var(--fl-font-size-xs);
+    }
+  }
+
+  &--sm {
+    .fl-input__inner {
+      height: var(--fl-size-sm);
+      padding: 0 var(--fl-spacing-md);
+      font-size: var(--fl-font-size-sm);
+    }
+  }
+
+  &--md {
+    .fl-input__inner {
+      height: var(--fl-size-md);
+    }
+  }
+
+  &--lg {
+    .fl-input__inner {
+      height: var(--fl-size-lg);
+      padding: 0 var(--fl-spacing-xl);
+      font-size: var(--fl-font-size-lg);
+    }
+  }
+
+  &--xl {
+    .fl-input__inner {
+      height: var(--fl-size-xl);
+      padding: 0 var(--fl-spacing-2xl);
+      font-size: var(--fl-font-size-xl);
+    }
+  }
+
+  &__wrapper {
+    display: inline-flex;
+    align-items: center;
+    width: 100%;
+    background: #fff;
+    border: 1px solid var(--fl-gray-200);
+    border-radius: var(--fl-radius-sm);
+    transition: all var(--fl-transition-fast);
+    position: relative;
+
+    &:hover {
+      border-color: var(--fl-gray-300);
+    }
+  }
+
+  &__inner {
+    width: 100%;
+    height: var(--fl-size-lg);
+    padding: 0 var(--fl-spacing-lg);
+    font-size: var(--fl-font-size-base);
+    color: var(--fl-gray-900);
+    background: transparent;
+    border: none;
+    outline: none;
+    transition: all var(--fl-transition-fast);
+
+    &::placeholder {
+      color: var(--fl-gray-400);
+    }
+  }
+
+  &__prefix,
+  &__suffix {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--fl-gray-500);
+    flex-shrink: 0;
+  }
+
+  &__prefix {
+    padding-left: var(--fl-spacing-md);
+  }
+
+  &__suffix {
+    padding-right: var(--fl-spacing-md);
+  }
+
+  &__clear,
+  &__password {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    color: var(--fl-gray-400);
+    transition: color var(--fl-transition-fast);
+
+    &:hover {
+      color: var(--fl-gray-600);
+    }
+  }
+
+  // 聚焦状态
+  &--focused {
+    .fl-input__wrapper {
+      border-color: var(--fl-primary-500);
+      box-shadow: 0 0 0 3px rgba(91, 127, 214, 0.15);
+    }
+  }
+
+  // 禁用状态
+  &--disabled {
+    .fl-input__wrapper {
+      background-color: var(--fl-gray-50);
+      border-color: var(--fl-gray-200);
+      cursor: not-allowed;
+    }
+
+    .fl-input__inner {
+      color: var(--fl-gray-500);
+      cursor: not-allowed;
+    }
+  }
+
+  // 状态
+  &--success {
+    .fl-input__wrapper {
+      border-color: var(--fl-success-500);
+    }
+
+    &.fl-input--focused {
+      .fl-input__wrapper {
+        box-shadow: 0 0 0 3px rgba(94, 167, 122, 0.15);
+      }
+    }
+  }
+
+  &--warning {
+    .fl-input__wrapper {
+      border-color: var(--fl-warning-500);
+    }
+
+    &.fl-input--focused {
+      .fl-input__wrapper {
+        box-shadow: 0 0 0 3px rgba(212, 162, 78, 0.15);
+      }
+    }
+  }
+
+  &--danger {
+    .fl-input__wrapper {
+      border-color: var(--fl-danger-500);
+    }
+
+    &.fl-input--focused {
+      .fl-input__wrapper {
+        box-shadow: 0 0 0 3px rgba(207, 107, 107, 0.15);
+      }
+    }
+  }
+
+  // 只读状态
+  &--readonly {
+    .fl-input__wrapper {
+      background-color: var(--fl-gray-50);
+    }
+
+    .fl-input__inner {
+      cursor: default;
+    }
+  }
+}

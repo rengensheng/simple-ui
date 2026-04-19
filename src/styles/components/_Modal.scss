@@ -1,0 +1,155 @@
+// ===========================================
+// Modal 组件样式
+// ===========================================
+
+.fl-modal {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--fl-z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  // 遮罩层
+  &__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: var(--fl-z-modal-backdrop);
+    transition: opacity var(--fl-transition-base);
+  }
+
+  // 对话框
+  &__dialog {
+    position: relative;
+    z-index: var(--fl-z-modal);
+    width: 520px;
+    max-width: 90%;
+    max-height: 90vh;
+    background-color: #fff;
+    border-radius: var(--fl-radius-lg);
+    box-shadow: var(--fl-shadow-xl);
+    transition: all var(--fl-transition-base);
+    display: flex;
+    flex-direction: column;
+  }
+
+  // 头部
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--fl-spacing-lg);
+    border-bottom: 1px solid var(--fl-gray-100);
+  }
+
+  &__title {
+    font-size: var(--fl-font-size-lg);
+    font-weight: var(--fl-font-weight-semibold);
+    color: var(--fl-gray-900);
+    line-height: var(--fl-line-height-tight);
+  }
+
+  &__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    color: var(--fl-gray-400);
+    border-radius: var(--fl-radius-sm);
+    transition: all var(--fl-transition-fast);
+
+    &:hover {
+      background-color: var(--fl-gray-100);
+      color: var(--fl-gray-600);
+    }
+  }
+
+  // 内容
+  &__body {
+    flex: 1;
+    padding: var(--fl-spacing-lg);
+    overflow-y: auto;
+    font-size: var(--fl-font-size-base);
+    color: var(--fl-gray-700);
+    line-height: var(--fl-line-height-base);
+  }
+
+  // 底部
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--fl-spacing-md);
+    padding: var(--fl-spacing-lg);
+    border-top: 1px solid var(--fl-gray-100);
+  }
+
+  // 居中模式
+  &--center {
+    .fl-modal__dialog {
+      text-align: center;
+    }
+
+    .fl-modal__body {
+      text-align: center;
+    }
+
+    .fl-modal__footer {
+      justify-content: center;
+    }
+  }
+
+  // 动画
+  &--enter {
+    .fl-modal__overlay {
+      opacity: 0;
+    }
+
+    .fl-modal__dialog {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+  }
+
+  &--active {
+    .fl-modal__overlay {
+      opacity: 1;
+    }
+
+    .fl-modal__dialog {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  &--leave {
+    .fl-modal__overlay {
+      opacity: 0;
+    }
+
+    .fl-modal__dialog {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+  }
+
+  // 全屏模式
+  &--fullscreen {
+    .fl-modal__dialog {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 0;
+    }
+  }
+}

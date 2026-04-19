@@ -1,0 +1,116 @@
+// ===========================================
+// Skeleton 组件样式
+// ===========================================
+
+.fl-skeleton {
+  display: flex;
+  gap: var(--fl-spacing-md);
+
+  // 动画
+  &--animated {
+    .fl-skeleton__item {
+      animation: fl-skeleton-pulse 1.5s ease-in-out infinite;
+    }
+  }
+
+  // 头像骨架
+  &__avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--fl-radius-full);
+    background-color: var(--fl-gray-200);
+    flex-shrink: 0;
+
+    &--sm {
+      width: 32px;
+      height: 32px;
+    }
+
+    &--lg {
+      width: 48px;
+      height: 48px;
+    }
+
+    &--xl {
+      width: 64px;
+      height: 64px;
+    }
+  }
+
+  // 内容骨架
+  &__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--fl-spacing-sm);
+  }
+
+  // 行骨架
+  &__row {
+    height: 16px;
+    background-color: var(--fl-gray-200);
+    border-radius: var(--fl-radius-xs);
+
+    &--sm {
+      height: 12px;
+    }
+
+    &--lg {
+      height: 20px;
+    }
+
+    &--title {
+      height: 20px;
+      width: 40%;
+      background-color: var(--fl-gray-300);
+      border-radius: var(--fl-radius-xs);
+    }
+
+    &--last {
+      width: 60%;
+    }
+  }
+
+  // 单独使用
+  &__item {
+    background-color: var(--fl-gray-200);
+    border-radius: var(--fl-radius-xs);
+  }
+
+  // 按钮
+  &__button {
+    width: 80px;
+    height: 36px;
+    background-color: var(--fl-gray-200);
+    border-radius: var(--fl-radius-sm);
+  }
+
+  // 图片
+  &__image {
+    width: 100%;
+    height: 200px;
+    background-color: var(--fl-gray-200);
+    border-radius: var(--fl-radius-md);
+  }
+
+  // 卡片
+  &__card {
+    padding: var(--fl-spacing-lg);
+    background-color: #fff;
+    border-radius: var(--fl-radius-md);
+    border: 1px solid var(--fl-gray-200);
+  }
+}
+
+// 骨架动画
+@keyframes fl-skeleton-pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}

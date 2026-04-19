@@ -1,0 +1,43 @@
+// ===========================================
+// Breadcrumb 组件样式
+// ===========================================
+
+.fl-breadcrumb {
+  display: flex;
+  align-items: center;
+  font-size: var(--fl-font-size-base);
+  color: var(--fl-gray-500);
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+
+    &__link {
+      color: var(--fl-gray-500);
+      transition: color var(--fl-transition-fast);
+
+      &:hover {
+        color: var(--fl-primary-500);
+      }
+
+      &--active {
+        color: var(--fl-gray-700);
+        font-weight: var(--fl-font-weight-medium);
+      }
+    }
+
+    &__separator {
+      display: inline-flex;
+      align-items: center;
+      margin: 0 var(--fl-spacing-sm);
+      color: var(--fl-gray-400);
+    }
+  }
+
+  // 最后一个不需要分隔符
+  &__item:last-child {
+    .fl-breadcrumb__item__separator {
+      display: none;
+    }
+  }
+}

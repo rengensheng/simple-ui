@@ -1,0 +1,91 @@
+// ===========================================
+// Card 组件样式
+// ===========================================
+
+.fl-card {
+  display: block;
+  background-color: #fff;
+  border-radius: var(--fl-radius-md);
+  transition: all var(--fl-transition-base);
+
+  // 边框
+  &--bordered {
+    border: 1px solid var(--fl-gray-200);
+  }
+
+  // 阴影变体
+  &--shadow-never {
+    box-shadow: none;
+  }
+
+  &--shadow-hover {
+    box-shadow: none;
+
+    &:hover {
+      box-shadow: var(--fl-shadow-md);
+    }
+  }
+
+  &--shadow-always {
+    box-shadow: var(--fl-shadow-sm);
+  }
+
+  // 可悬浮
+  &--hoverable {
+    cursor: pointer;
+
+    &:hover {
+      box-shadow: var(--fl-shadow-lg);
+      transform: translateY(-2px);
+    }
+  }
+
+  // 头部
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--fl-spacing-lg);
+    border-bottom: 1px solid var(--fl-gray-100);
+  }
+
+  &__title {
+    font-size: var(--fl-font-size-lg);
+    font-weight: var(--fl-font-weight-semibold);
+    color: var(--fl-gray-900);
+    line-height: var(--fl-line-height-tight);
+  }
+
+  &__subtitle {
+    font-size: var(--fl-font-size-sm);
+    color: var(--fl-gray-500);
+    margin-top: var(--fl-spacing-xs);
+  }
+
+  &__extra {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  // 内容
+  &__body {
+    padding: var(--fl-spacing-lg);
+  }
+
+  // 底部
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--fl-spacing-md);
+    padding: var(--fl-spacing-lg);
+    border-top: 1px solid var(--fl-gray-100);
+  }
+
+  // 无头部时的内边距调整
+  &--no-header {
+    .fl-card__body {
+      padding-top: var(--fl-spacing-lg);
+    }
+  }
+}

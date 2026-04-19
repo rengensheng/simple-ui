@@ -1,0 +1,114 @@
+// ===========================================
+// Badge 组件样式
+// ===========================================
+
+.fl-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 22px;
+  padding: 0 var(--fl-spacing-sm);
+  font-size: var(--fl-font-size-xs);
+  font-weight: var(--fl-font-weight-medium);
+  border-radius: var(--fl-radius-full);
+  background-color: var(--fl-gray-100);
+  color: var(--fl-gray-600);
+  white-space: nowrap;
+
+  // 尺寸变体
+  &--sm {
+    min-height: 18px;
+    padding: 0 6px;
+    font-size: 11px;
+  }
+
+  &--md {
+    min-height: 22px;
+  }
+
+  &--lg {
+    min-height: 26px;
+    padding: 0 var(--fl-spacing-md);
+    font-size: var(--fl-font-size-sm);
+  }
+
+  // 类型变体
+  &--primary {
+    background-color: var(--fl-primary-50);
+    color: var(--fl-primary-700);
+  }
+
+  &--success {
+    background-color: var(--fl-success-50);
+    color: var(--fl-success-600);
+  }
+
+  &--danger {
+    background-color: var(--fl-danger-50);
+    color: var(--fl-danger-600);
+  }
+
+  &--warning {
+    background-color: var(--fl-warning-50);
+    color: var(--fl-warning-700);
+  }
+
+  &--info {
+    background-color: var(--fl-info-50);
+    color: var(--fl-info-600);
+  }
+
+  // 圆点徽章
+  &--dot {
+    min-width: 8px;
+    min-height: 8px;
+    padding: 0;
+    border-radius: var(--fl-radius-full);
+
+    &.fl-badge--primary {
+      background-color: var(--fl-primary-500);
+    }
+
+    &.fl-badge--success {
+      background-color: var(--fl-success-500);
+    }
+
+    &.fl-badge--danger {
+      background-color: var(--fl-danger-500);
+    }
+
+    &.fl-badge--warning {
+      background-color: var(--fl-warning-500);
+    }
+
+    &.fl-badge--info {
+      background-color: var(--fl-info-500);
+    }
+  }
+}
+
+// 装饰徽章（用于图标右上角）
+.fl-badge-wrapper {
+  position: relative;
+  display: inline-flex;
+
+  .fl-badge--dot,
+  .fl-badge--value {
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform: translate(50%, -50%);
+    z-index: 1;
+  }
+
+  .fl-badge--value {
+    min-width: 18px;
+    min-height: 18px;
+    padding: 0 5px;
+    font-size: 11px;
+    background-color: var(--fl-danger-500);
+    color: #fff;
+    border-radius: var(--fl-radius-full);
+    border: 2px solid #fff;
+  }
+}

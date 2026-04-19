@@ -1,0 +1,156 @@
+// ===========================================
+// Tag 组件样式
+// ===========================================
+
+.fl-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fl-spacing-xs);
+  height: 24px;
+  padding: 0 var(--fl-spacing-sm);
+  font-size: var(--fl-font-size-xs);
+  font-weight: var(--fl-font-weight-medium);
+  line-height: 1;
+  border-radius: var(--fl-radius-xs);
+  background-color: var(--fl-gray-100);
+  color: var(--fl-gray-700);
+  white-space: nowrap;
+  border: 1px solid transparent;
+
+  // 尺寸变体
+  &--xs {
+    height: 18px;
+    padding: 0 4px;
+    font-size: 11px;
+  }
+
+  &--sm {
+    height: 20px;
+    padding: 0 6px;
+  }
+
+  &--md {
+    height: 24px;
+  }
+
+  &--lg {
+    height: 28px;
+    padding: 0 var(--fl-spacing-md);
+    font-size: var(--fl-font-size-sm);
+  }
+
+  &--xl {
+    height: 32px;
+    padding: 0 var(--fl-spacing-lg);
+    font-size: var(--fl-font-size-base);
+  }
+
+  // 类型变体 - light
+  &--primary-light {
+    background-color: var(--fl-primary-50);
+    color: var(--fl-primary-700);
+  }
+
+  &--success-light {
+    background-color: var(--fl-success-50);
+    color: var(--fl-success-700);
+  }
+
+  &--warning-light {
+    background-color: var(--fl-warning-50);
+    color: var(--fl-warning-700);
+  }
+
+  &--danger-light {
+    background-color: var(--fl-danger-50);
+    color: var(--fl-danger-700);
+  }
+
+  &--info-light {
+    background-color: var(--fl-info-50);
+    color: var(--fl-info-700);
+  }
+
+  // 类型变体 - dark
+  &--primary-dark {
+    background-color: var(--fl-primary-500);
+    color: #fff;
+  }
+
+  &--success-dark {
+    background-color: var(--fl-success-500);
+    color: #fff;
+  }
+
+  &--warning-dark {
+    background-color: var(--fl-warning-500);
+    color: #fff;
+  }
+
+  &--danger-dark {
+    background-color: var(--fl-danger-500);
+    color: #fff;
+  }
+
+  &--info-dark {
+    background-color: var(--fl-info-500);
+    color: #fff;
+  }
+
+  // 类型变体 - plain
+  &--primary-plain {
+    background-color: transparent;
+    border-color: var(--fl-primary-500);
+    color: var(--fl-primary-500);
+  }
+
+  &--success-plain {
+    background-color: transparent;
+    border-color: var(--fl-success-500);
+    color: var(--fl-success-500);
+  }
+
+  &--warning-plain {
+    background-color: transparent;
+    border-color: var(--fl-warning-500);
+    color: var(--fl-warning-500);
+  }
+
+  &--danger-plain {
+    background-color: transparent;
+    border-color: var(--fl-danger-500);
+    color: var(--fl-danger-500);
+  }
+
+  &--info-plain {
+    background-color: transparent;
+    border-color: var(--fl-info-500);
+    color: var(--fl-info-500);
+  }
+
+  // 圆角
+  &--round {
+    border-radius: var(--fl-radius-full);
+  }
+
+  // 边框高亮
+  &--hit {
+    border-color: var(--fl-primary-500);
+  }
+
+  // 关闭按钮
+  .fl-tag__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+    border-radius: var(--fl-radius-full);
+    transition: all var(--fl-transition-fast);
+
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.1);
+    }
+  }
+}

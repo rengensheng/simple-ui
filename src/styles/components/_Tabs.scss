@@ -1,0 +1,227 @@
+// ===========================================
+// Tabs 组件样式
+// ===========================================
+
+.fl-tabs {
+  display: flex;
+  width: 100%;
+
+  // 位置变体
+  &--top {
+    flex-direction: column;
+  }
+
+  &--bottom {
+    flex-direction: column-reverse;
+  }
+
+  &--left {
+    flex-direction: row;
+  }
+
+  &--right {
+    flex-direction: row-reverse;
+  }
+
+  // 标签栏
+  &__nav {
+    display: flex;
+    position: relative;
+    border-bottom: 1px solid var(--fl-gray-200);
+
+    &--stretch {
+      .fl-tabs__tab {
+        flex: 1;
+        justify-content: center;
+      }
+    }
+
+    &--left {
+      border-bottom: none;
+      border-right: 1px solid var(--fl-gray-200);
+      flex-direction: column;
+    }
+
+    &--right {
+      border-bottom: none;
+      border-left: 1px solid var(--fl-gray-200);
+      flex-direction: column;
+    }
+  }
+
+  // 标签
+  &__tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--fl-spacing-xs);
+    padding: var(--fl-spacing-md) var(--fl-spacing-lg);
+    font-size: var(--fl-font-size-base);
+    font-weight: var(--fl-font-weight-medium);
+    color: var(--fl-gray-600);
+    cursor: pointer;
+    position: relative;
+    transition: all var(--fl-transition-fast);
+    white-space: nowrap;
+
+    &:hover {
+      color: var(--fl-primary-500);
+    }
+
+    &--active {
+      color: var(--fl-primary-500);
+
+      .fl-tabs__tab-indicator {
+        opacity: 1;
+      }
+    }
+
+    &--disabled {
+      color: var(--fl-gray-400);
+      cursor: not-allowed;
+
+      &:hover {
+        color: var(--fl-gray-400);
+      }
+    }
+
+    &--closable {
+      padding-right: var(--fl-spacing-xs);
+    }
+  }
+
+  // 激活指示器
+  &__tab-indicator {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--fl-primary-500);
+    opacity: 0;
+    transition: all var(--fl-transition-fast);
+
+    &--left {
+      right: 0;
+      left: auto;
+      width: 2px;
+      height: 100%;
+      bottom: auto;
+    }
+
+    &--right {
+      left: 0;
+      right: auto;
+      width: 2px;
+      height: 100%;
+      bottom: auto;
+    }
+  }
+
+  // 关闭按钮
+  &__tab-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    margin-left: var(--fl-spacing-xs);
+    cursor: pointer;
+    color: var(--fl-gray-400);
+    border-radius: var(--fl-radius-xs);
+    transition: all var(--fl-transition-fast);
+
+    &:hover {
+      background-color: var(--fl-gray-100);
+      color: var(--fl-gray-600);
+    }
+  }
+
+  // 内容区
+  &__content {
+    flex: 1;
+    padding: var(--fl-spacing-lg);
+    overflow-y: auto;
+  }
+
+  // 面板
+  &__panel {
+    display: none;
+
+    &--active {
+      display: block;
+    }
+  }
+
+  // 卡片类型
+  &--card {
+    .fl-tabs__nav {
+      border-bottom: none;
+    }
+
+    .fl-tabs__tab {
+      border: 1px solid var(--fl-gray-200);
+      border-bottom: none;
+      margin-right: -1px;
+      background-color: var(--fl-gray-50);
+      border-radius: var(--fl-radius-sm) var(--fl-radius-sm) 0 0;
+
+      &--active {
+        background-color: #fff;
+        border-color: var(--fl-gray-200);
+        border-bottom: 1px solid #fff;
+      }
+    }
+
+    .fl-tabs__content {
+      border: 1px solid var(--fl-gray-200);
+      border-top: none;
+    }
+  }
+
+  // 左侧卡片
+  &--card-left {
+    .fl-tabs__nav {
+      border-right: none;
+    }
+
+    .fl-tabs__tab {
+      border: 1px solid var(--fl-gray-200);
+      border-right: none;
+      margin-bottom: -1px;
+      border-radius: var(--fl-radius-sm) 0 0 var(--fl-radius-sm);
+
+      &--active {
+        border-right: 1px solid #fff;
+      }
+    }
+
+    .fl-tabs__content {
+      border: 1px solid var(--fl-gray-200);
+      border-left: none;
+    }
+  }
+
+  // 右侧卡片
+  &--card-right {
+    .fl-tabs__nav {
+      border-left: none;
+    }
+
+    .fl-tabs__tab {
+      border: 1px solid var(--fl-gray-200);
+      border-left: none;
+      margin-bottom: -1px;
+      border-radius: 0 var(--fl-radius-sm) var(--fl-radius-sm) 0;
+
+      &--active {
+        border-left: 1px solid #fff;
+      }
+    }
+
+    .fl-tabs__content {
+      border: 1px solid var(--fl-gray-200);
+      border-right: none;
+    }
+  }
+}

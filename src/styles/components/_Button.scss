@@ -1,0 +1,219 @@
+// ===========================================
+// Button 组件样式
+// ===========================================
+
+.fl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fl-spacing-sm);
+  padding: 0 var(--fl-spacing-lg);
+  font-size: var(--fl-font-size-base);
+  font-weight: var(--fl-font-weight-medium);
+  line-height: 1;
+  border: none;
+  border-radius: var(--fl-radius-sm);
+  cursor: pointer;
+  transition: all var(--fl-transition-fast);
+  position: relative;
+  outline: none;
+  white-space: nowrap;
+  user-select: none;
+
+  // 尺寸变体
+  &--xs {
+    height: var(--fl-size-xs);
+    padding: 0 var(--fl-spacing-sm);
+    font-size: var(--fl-font-size-xs);
+  }
+
+  &--sm {
+    height: var(--fl-size-sm);
+    padding: 0 var(--fl-spacing-md);
+    font-size: var(--fl-font-size-sm);
+  }
+
+  &--md {
+    height: var(--fl-size-md);
+  }
+
+  &--lg {
+    height: var(--fl-size-lg);
+    padding: 0 var(--fl-spacing-xl);
+    font-size: var(--fl-font-size-lg);
+  }
+
+  &--xl {
+    height: var(--fl-size-xl);
+    padding: 0 var(--fl-spacing-2xl);
+    font-size: var(--fl-font-size-xl);
+  }
+
+  &--block {
+    display: flex;
+    width: 100%;
+  }
+
+  // 主要按钮：纯净的色块
+  &--primary {
+    background-color: var(--fl-primary-500);
+    color: #fff;
+    box-shadow: var(--fl-shadow-xs);
+
+    &:hover {
+      background-color: var(--fl-primary-600);
+      box-shadow: var(--fl-shadow-sm);
+    }
+
+    &:active {
+      transform: scale(0.98);
+      box-shadow: var(--fl-shadow-xs);
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 3px var(--fl-primary-50), 0 0 0 5px var(--fl-primary-500);
+    }
+  }
+
+  // 幽灵按钮
+  &--ghost {
+    background-color: transparent;
+    color: var(--fl-gray-600);
+    border: 1px solid var(--fl-gray-200);
+
+    &:hover {
+      background-color: var(--fl-gray-50);
+      border-color: var(--fl-gray-300);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 3px var(--fl-gray-100), 0 0 0 5px var(--fl-gray-300);
+    }
+  }
+
+  // 文本按钮：极致轻量
+  &--text {
+    background: transparent;
+    color: var(--fl-primary-500);
+    padding: 0 var(--fl-spacing-sm);
+
+    &:hover {
+      background-color: var(--fl-primary-50);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--fl-primary-100);
+    }
+  }
+
+  // 成功按钮
+  &--success {
+    background-color: var(--fl-success-500);
+    color: #fff;
+    box-shadow: var(--fl-shadow-xs);
+
+    &:hover {
+      background-color: var(--fl-success-600);
+      box-shadow: var(--fl-shadow-sm);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 3px var(--fl-success-50), 0 0 0 5px var(--fl-success-500);
+    }
+  }
+
+  // 警告按钮
+  &--warning {
+    background-color: var(--fl-warning-500);
+    color: #fff;
+    box-shadow: var(--fl-shadow-xs);
+
+    &:hover {
+      background-color: var(--fl-warning-600);
+      box-shadow: var(--fl-shadow-sm);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 3px var(--fl-warning-50), 0 0 0 5px var(--fl-warning-500);
+    }
+  }
+
+  // 危险按钮
+  &--danger {
+    background-color: var(--fl-danger-500);
+    color: #fff;
+    box-shadow: var(--fl-shadow-xs);
+
+    &:hover {
+      background-color: var(--fl-danger-600);
+      box-shadow: var(--fl-shadow-sm);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 3px var(--fl-danger-50), 0 0 0 5px var(--fl-danger-500);
+    }
+  }
+
+  // 禁用状态
+  &--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  // 加载状态
+  &--loading {
+    cursor: wait;
+    pointer-events: none;
+
+    .fl-btn__loading {
+      display: inline-flex;
+      animation: fl-spin 0.8s linear infinite;
+    }
+  }
+
+  // 图标
+  .fl-btn__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    &--left {
+      margin-right: var(--fl-spacing-xs);
+    }
+
+    &--right {
+      margin-left: var(--fl-spacing-xs);
+    }
+  }
+}
+
+// 加载动画
+@keyframes fl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

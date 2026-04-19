@@ -1,0 +1,126 @@
+// ===========================================
+// Divider 组件样式
+// ===========================================
+
+.fl-divider {
+  display: flex;
+  align-items: center;
+  color: var(--fl-gray-500);
+  font-size: var(--fl-font-size-sm);
+
+  // 水平分割线
+  &--horizontal {
+    width: 100%;
+    margin: var(--fl-spacing-lg) 0;
+
+    &::before,
+    &::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background-color: var(--fl-gray-200);
+    }
+
+    &::before {
+      margin-right: var(--fl-spacing-md);
+    }
+
+    &::after {
+      margin-left: var(--fl-spacing-md);
+    }
+
+    .fl-divider__text {
+      white-space: nowrap;
+    }
+  }
+
+  // 垂直分割线
+  &--vertical {
+    height: 100%;
+    margin: 0 var(--fl-spacing-md);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+
+    &::before {
+      content: '';
+      width: 1px;
+      height: 100%;
+      background-color: var(--fl-gray-200);
+    }
+
+    .fl-divider__text {
+      position: absolute;
+      white-space: nowrap;
+      padding: 0 var(--fl-spacing-md);
+      background-color: #fff;
+    }
+  }
+
+  // 内容位置
+  &--left {
+    &::before {
+      flex: 0 0 5%;
+    }
+    &::after {
+      flex: 1;
+    }
+  }
+
+  &--right {
+    &::before {
+      flex: 1;
+    }
+    &::after {
+      flex: 0 0 5%;
+    }
+  }
+
+  &--center {
+    &::before,
+    &::after {
+      flex: 1;
+    }
+  }
+
+  // 虚线
+  &--dashed {
+    &--horizontal {
+      &::before,
+      &::after {
+        background: repeating-linear-gradient(
+          90deg,
+          var(--fl-gray-200),
+          var(--fl-gray-200) 4px,
+          transparent 4px,
+          transparent 8px
+        );
+      }
+    }
+
+    &--vertical {
+      &::before {
+        background: repeating-linear-gradient(
+          180deg,
+          var(--fl-gray-200),
+          var(--fl-gray-200) 4px,
+          transparent 4px,
+          transparent 8px
+        );
+      }
+    }
+  }
+
+  // 无文字
+  &--no-text {
+    &--horizontal {
+      &::before {
+        flex: 1;
+        margin-right: 0;
+      }
+      &::after {
+        display: none;
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+// ===========================================
+// DateRangePicker 组件样式
+// ===========================================
+
+.fl-date-range-picker {
+  display: inline-block;
+  position: relative;
+  width: 280px;
+
+  &--disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  &__trigger {
+    display: flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 var(--fl-spacing-md);
+    background: #fff;
+    border: 1px solid var(--fl-gray-200);
+    border-radius: var(--fl-radius-sm);
+    cursor: pointer;
+    transition: all var(--fl-transition-fast);
+
+    &:hover {
+      border-color: var(--fl-gray-300);
+    }
+  }
+
+  &--open {
+    .fl-date-range-picker__trigger {
+      border-color: var(--fl-primary-500);
+      box-shadow: 0 0 0 3px rgba(91, 127, 214, 0.15);
+    }
+  }
+
+  &__input {
+    flex: 1;
+    height: 100%;
+    min-width: 80px;
+    font-size: var(--fl-font-size-base);
+    color: var(--fl-gray-900);
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    text-align: center;
+
+    &::placeholder {
+      color: var(--fl-gray-400);
+    }
+  }
+
+  &__separator {
+    color: var(--fl-gray-400);
+    margin: 0 var(--fl-spacing-xs);
+    flex-shrink: 0;
+  }
+
+  &__icon,
+  &__clear {
+    display: inline-flex;
+    align-items: center;
+    color: var(--fl-gray-400);
+    flex-shrink: 0;
+  }
+
+  &__clear {
+    cursor: pointer;
+
+    &:hover {
+      color: var(--fl-gray-600);
+    }
+  }
+
+  &__dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    background: #fff;
+    border: 1px solid var(--fl-gray-200);
+    border-radius: var(--fl-radius-md);
+    box-shadow: var(--fl-shadow-lg);
+    z-index: var(--fl-z-dropdown);
+    padding: var(--fl-spacing-sm);
+  }
+
+  &__calendars {
+    display: flex;
+    gap: var(--fl-spacing-md);
+  }
+}

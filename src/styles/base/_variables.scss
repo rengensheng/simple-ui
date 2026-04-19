@@ -1,0 +1,124 @@
+// ===========================================
+// Fluent Lite UI - 设计令牌系统
+// 用户可通过覆盖这些变量来自定义主题
+// ===========================================
+
+// ========== 中性色阶梯 ==========
+:root {
+  --fl-gray-50: #F9FAFB;
+  --fl-gray-100: #F3F4F6;
+  --fl-gray-200: #E5E7EB;
+  --fl-gray-300: #D1D5DB;
+  --fl-gray-400: #9CA3AF;
+  --fl-gray-500: #6B7280;
+  --fl-gray-600: #4B5563;
+  --fl-gray-700: #374151;
+  --fl-gray-800: #1F2937;
+  --fl-gray-900: #111827;
+
+  // ========== 品牌主色 (雾霭蓝) ==========
+  --fl-primary-50: #EFF6FF;
+  --fl-primary-100: #DBEAFE;
+  --fl-primary-200: #BFDBFE;
+  --fl-primary-300: #93C5FD;
+  --fl-primary-400: #60A5FA;
+  --fl-primary-500: #5B7FD6; // 主色调 - 去饱和的蓝
+  --fl-primary-600: #4A6ABF;
+  --fl-primary-700: #3D5AA6;
+  --fl-primary-800: #324E8C;
+  --fl-primary-900: #2B4478;
+
+  // ========== 语义色 ==========
+  // 成功
+  --fl-success-50: #F0FDF4;
+  --fl-success-100: #DCFCE7;
+  --fl-success-500: #5EA77A;
+  --fl-success-600: #4A9668;
+  --fl-success-700: #3D7A56;
+
+  // 警告
+  --fl-warning-50: #FFFBEB;
+  --fl-warning-100: #FEF3C7;
+  --fl-warning-500: #D4A24E;
+  --fl-warning-600: #B8893D;
+  --fl-warning-700: #926F32;
+
+  // 危险
+  --fl-danger-50: #FEF2F2;
+  --fl-danger-100: #FEE2E2;
+  --fl-danger-500: #CF6B6B;
+  --fl-danger-600: #B85555;
+  --fl-danger-700: #994444;
+
+  // 信息
+  --fl-info-50: #EFF6FF;
+  --fl-info-100: #DBEAFE;
+  --fl-info-500: #5B9BD5;
+  --fl-info-600: #4A8BC4;
+  --fl-info-700: #3D7AB3;
+
+  // ========== 阴影 ==========
+  --fl-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --fl-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --fl-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+  --fl-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+  --fl-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+  // ========== 圆角 ==========
+  --fl-radius-xs: 4px;
+  --fl-radius-sm: 6px;
+  --fl-radius-md: 8px;
+  --fl-radius-lg: 12px;
+  --fl-radius-xl: 16px;
+  --fl-radius-full: 9999px;
+
+  // ========== 过渡动画 ==========
+  --fl-transition-fast: 150ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  --fl-transition-base: 250ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  --fl-transition-slow: 350ms cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  // ========== 间距 ==========
+  --fl-spacing-xs: 4px;
+  --fl-spacing-sm: 8px;
+  --fl-spacing-md: 12px;
+  --fl-spacing-lg: 16px;
+  --fl-spacing-xl: 24px;
+  --fl-spacing-2xl: 32px;
+
+  // ========== 字体 ==========
+  --fl-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fl-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  
+  --fl-font-size-xs: 12px;
+  --fl-font-size-sm: 13px;
+  --fl-font-size-base: 14px;
+  --fl-font-size-lg: 16px;
+  --fl-font-size-xl: 18px;
+  --fl-font-size-2xl: 20px;
+  --fl-font-size-3xl: 24px;
+
+  --fl-font-weight-normal: 400;
+  --fl-font-weight-medium: 500;
+  --fl-font-weight-semibold: 600;
+  --fl-font-weight-bold: 700;
+
+  --fl-line-height-tight: 1.25;
+  --fl-line-height-base: 1.5;
+  --fl-line-height-relaxed: 1.75;
+
+  // ========== 尺寸 ==========
+  --fl-size-xs: 24px;
+  --fl-size-sm: 28px;
+  --fl-size-md: 32px;
+  --fl-size-lg: 36px;
+  --fl-size-xl: 40px;
+
+  // ========== z-index ==========
+  --fl-z-dropdown: 1000;
+  --fl-z-sticky: 1020;
+  --fl-z-fixed: 1030;
+  --fl-z-modal-backdrop: 1040;
+  --fl-z-modal: 1050;
+  --fl-z-popover: 1060;
+  --fl-z-tooltip: 1070;
+}

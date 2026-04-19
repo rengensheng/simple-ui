@@ -1,0 +1,91 @@
+// ===========================================
+// Dropdown 组件样式
+// ===========================================
+
+.fl-dropdown {
+  display: inline-block;
+  position: relative;
+
+  &--disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  &__trigger {
+    cursor: pointer;
+  }
+
+  &__menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 120px;
+    background: #fff;
+    border: 1px solid var(--fl-gray-200);
+    border-radius: var(--fl-radius-md);
+    box-shadow: var(--fl-shadow-lg);
+    padding: var(--fl-spacing-xs) 0;
+    z-index: var(--fl-z-dropdown);
+    list-style: none;
+
+    // 位置变体
+    .fl-dropdown--top-start {
+      top: auto;
+      bottom: calc(100% + 8px);
+      left: 0;
+    }
+
+    .fl-dropdown--top-end {
+      top: auto;
+      bottom: calc(100% + 8px);
+      right: 0;
+    }
+
+    .fl-dropdown--bottom-start {
+      left: 0;
+    }
+
+    .fl-dropdown--bottom-end {
+      right: 0;
+    }
+  }
+}
+
+.fl-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: var(--fl-spacing-sm);
+  padding: var(--fl-spacing-sm) var(--fl-spacing-lg);
+  font-size: var(--fl-font-size-base);
+  color: var(--fl-gray-700);
+  cursor: pointer;
+  transition: all var(--fl-transition-fast);
+
+  &:hover:not(&--disabled) {
+    background: var(--fl-primary-50);
+    color: var(--fl-primary-500);
+  }
+
+  &--disabled {
+    color: var(--fl-gray-400);
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  &--divided {
+    margin-top: var(--fl-spacing-xs);
+    border-top: 1px solid var(--fl-gray-100);
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    width: 16px;
+    height: 16px;
+    color: var(--fl-gray-400);
+  }
+
+  &__label {
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,180 @@
+// ===========================================
+// Menu 组件样式
+// ===========================================
+
+.fl-menu {
+  display: block;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background: #fff;
+  border-radius: var(--fl-radius-md);
+
+  &--horizontal {
+    display: flex;
+    align-items: center;
+  }
+
+  &--vertical {
+    min-width: 200px;
+  }
+
+  &--light {
+    background: #fff;
+  }
+
+  &--dark {
+    background: var(--fl-gray-800);
+
+    .fl-menu-item {
+      color: var(--fl-gray-300);
+
+      &:hover {
+        background: var(--fl-gray-700);
+        color: #fff;
+      }
+
+      &--active {
+        color: #fff;
+        background: var(--fl-primary-500);
+      }
+    }
+
+    .fl-sub-menu {
+      color: var(--fl-gray-300);
+
+      &:hover {
+        background: var(--fl-gray-700);
+      }
+    }
+  }
+
+  &--collapse {
+    .fl-menu-item__title,
+    .fl-sub-menu__title-text {
+      display: none;
+    }
+  }
+}
+
+.fl-menu-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fl-spacing-sm);
+  padding: var(--fl-spacing-md) var(--fl-spacing-lg);
+  font-size: var(--fl-font-size-base);
+  color: var(--fl-gray-600);
+  cursor: pointer;
+  transition: all var(--fl-transition-fast);
+
+  &:hover {
+    color: var(--fl-primary-500);
+    background: var(--fl-primary-50);
+  }
+
+  &--active {
+    color: var(--fl-primary-500);
+    background: var(--fl-primary-50);
+    border-bottom: 2px solid var(--fl-primary-500);
+  }
+
+  &--disabled {
+    color: var(--fl-gray-400);
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    width: 16px;
+    height: 16px;
+  }
+
+  &__title {
+    white-space: nowrap;
+  }
+}
+
+.fl-sub-menu {
+  position: relative;
+
+  &__title {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fl-spacing-sm);
+    padding: var(--fl-spacing-md) var(--fl-spacing-lg);
+    font-size: var(--fl-font-size-base);
+    color: var(--fl-gray-600);
+    cursor: pointer;
+    transition: all var(--fl-transition-fast);
+
+    &:hover {
+      color: var(--fl-primary-500);
+      background: var(--fl-primary-50);
+    }
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    width: 16px;
+    height: 16px;
+  }
+
+  &__title-text {
+    white-space: nowrap;
+  }
+
+  &__arrow {
+    display: inline-flex;
+    align-items: center;
+    margin-left: auto;
+    color: var(--fl-gray-400);
+    transition: transform var(--fl-transition-fast);
+  }
+
+  &--open {
+    > .fl-sub-menu__title {
+      color: var(--fl-primary-500);
+    }
+
+    .fl-sub-menu__arrow {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 180px;
+    background: #fff;
+    border: 1px solid var(--fl-gray-200);
+    border-radius: var(--fl-radius-md);
+    box-shadow: var(--fl-shadow-lg);
+    padding: var(--fl-spacing-xs) 0;
+    z-index: var(--fl-z-dropdown);
+    list-style: none;
+
+    .fl-menu-item {
+      display: flex;
+      padding: var(--fl-spacing-sm) var(--fl-spacing-lg);
+    }
+  }
+
+  &--horizontal {
+    .fl-sub-menu__list {
+      top: 100%;
+      left: 0;
+    }
+  }
+
+  // 垂直菜单中的子菜单
+  .fl-menu--vertical & {
+    .fl-sub-menu__list {
+      top: 0;
+      left: 100%;
+    }
+  }
+}

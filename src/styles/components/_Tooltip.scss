@@ -1,0 +1,144 @@
+// ===========================================
+// Tooltip 组件样式
+// ===========================================
+
+.fl-tooltip {
+  position: relative;
+  display: inline-flex;
+
+  // 触发元素
+  &__trigger {
+    display: inline-flex;
+  }
+
+  // 提示内容
+  &__content {
+    position: absolute;
+    z-index: var(--fl-z-tooltip);
+    padding: var(--fl-spacing-sm) var(--fl-spacing-md);
+    font-size: var(--fl-font-size-sm);
+    line-height: var(--fl-line-height-tight);
+    color: #fff;
+    background-color: var(--fl-gray-800);
+    border-radius: var(--fl-radius-sm);
+    box-shadow: var(--fl-shadow-md);
+    white-space: nowrap;
+    max-width: 240px;
+    word-wrap: break-word;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--fl-transition-fast);
+    pointer-events: none;
+
+    // 箭头
+    &::after {
+      content: '';
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background-color: var(--fl-gray-800);
+      transform: rotate(45deg);
+      z-index: -1;
+    }
+  }
+
+  // 显示状态
+  &--visible {
+    .fl-tooltip__content {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  // 位置变体
+  &--top {
+    .fl-tooltip__content {
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+
+      &::after {
+        bottom: -4px;
+        left: 50%;
+        margin-left: -4px;
+      }
+    }
+  }
+
+  &--bottom {
+    .fl-tooltip__content {
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+
+      &::after {
+        top: -4px;
+        left: 50%;
+        margin-left: -4px;
+      }
+    }
+  }
+
+  &--left {
+    .fl-tooltip__content {
+      right: calc(100% + 8px);
+      top: 50%;
+      transform: translateY(-50%);
+
+      &::after {
+        right: -4px;
+        top: 50%;
+        margin-top: -4px;
+      }
+    }
+  }
+
+  &--right {
+    .fl-tooltip__content {
+      left: calc(100% + 8px);
+      top: 50%;
+      transform: translateY(-50%);
+
+      &::after {
+        left: -4px;
+        top: 50%;
+        margin-top: -4px;
+      }
+    }
+  }
+
+  // 起始/结束位置
+  &--top-start,
+  &--bottom-start {
+    .fl-tooltip__content {
+      left: 0;
+      transform: none;
+    }
+  }
+
+  &--top-end,
+  &--bottom-end {
+    .fl-tooltip__content {
+      right: 0;
+      left: auto;
+      transform: none;
+    }
+  }
+
+  &--left-start,
+  &--right-start {
+    .fl-tooltip__content {
+      top: 0;
+      transform: none;
+    }
+  }
+
+  &--left-end,
+  &--right-end {
+    .fl-tooltip__content {
+      bottom: 0;
+      top: auto;
+      transform: none;
+    }
+  }
+}

@@ -1,0 +1,159 @@
+// ===========================================
+// Progress 组件样式
+// ===========================================
+
+.fl-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--fl-spacing-md);
+  width: 100%;
+
+  // 线形进度条
+  &--line {
+    flex-direction: row;
+
+    .fl-progress__track {
+      flex: 1;
+      height: 8px;
+      background-color: var(--fl-gray-100);
+      border-radius: var(--fl-radius-full);
+      overflow: hidden;
+    }
+
+    .fl-progress__bar {
+      height: 100%;
+      background-color: var(--fl-primary-500);
+      border-radius: var(--fl-radius-full);
+      transition: width var(--fl-transition-base);
+    }
+  }
+
+  // 线形进度条尺寸
+  &--line-sm {
+    .fl-progress__track {
+      height: 4px;
+    }
+  }
+
+  &--line-lg {
+    .fl-progress__track {
+      height: 12px;
+    }
+  }
+
+  // 环形进度条
+  &--circle {
+    position: relative;
+    width: 120px;
+    height: 120px;
+
+    .fl-progress__circle {
+      width: 100%;
+      height: 100%;
+    }
+
+    .fl-progress__text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: var(--fl-font-size-lg);
+      font-weight: var(--fl-font-weight-semibold);
+      color: var(--fl-gray-700);
+    }
+  }
+
+  // 环形进度条尺寸
+  &--circle-sm {
+    width: 80px;
+    height: 80px;
+
+    .fl-progress__text {
+      font-size: var(--fl-font-size-sm);
+    }
+  }
+
+  &--circle-lg {
+    width: 160px;
+    height: 160px;
+
+    .fl-progress__text {
+      font-size: var(--fl-font-size-xl);
+    }
+  }
+
+  // 状态颜色
+  &--success {
+    .fl-progress__bar,
+    .fl-progress__circle-track {
+      background-color: var(--fl-success-500);
+      stroke: var(--fl-success-500);
+    }
+
+    .fl-progress__text {
+      color: var(--fl-success-500);
+    }
+  }
+
+  &--warning {
+    .fl-progress__bar,
+    .fl-progress__circle-track {
+      background-color: var(--fl-warning-500);
+      stroke: var(--fl-warning-500);
+    }
+
+    .fl-progress__text {
+      color: var(--fl-warning-500);
+    }
+  }
+
+  &--danger {
+    .fl-progress__bar,
+    .fl-progress__circle-track {
+      background-color: var(--fl-danger-500);
+      stroke: var(--fl-danger-500);
+    }
+
+    .fl-progress__text {
+      color: var(--fl-danger-500);
+    }
+  }
+
+  // 文字
+  &__text {
+    font-size: var(--fl-font-size-sm);
+    color: var(--fl-gray-600);
+    white-space: nowrap;
+  }
+
+  // 无文字
+  &--no-text {
+    .fl-progress__text {
+      display: none;
+    }
+  }
+
+  // 动画
+  &--animated {
+    .fl-progress__bar {
+      background: linear-gradient(
+        90deg,
+        var(--fl-primary-500) 0%,
+        var(--fl-primary-300) 50%,
+        var(--fl-primary-500) 100%
+      );
+      background-size: 200% 100%;
+      animation: fl-progress-stripes 1s linear infinite;
+    }
+  }
+}
+
+// 进度条条纹动画
+@keyframes fl-progress-stripes {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}

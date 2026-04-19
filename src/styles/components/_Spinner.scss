@@ -1,0 +1,100 @@
+// ===========================================
+// Spinner 组件样式
+// ===========================================
+
+.fl-spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fl-primary-500);
+
+  // 尺寸变体
+  &--xs {
+    width: 16px;
+    height: 16px;
+  }
+
+  &--sm {
+    width: 20px;
+    height: 20px;
+  }
+
+  &--md {
+    width: 24px;
+    height: 24px;
+  }
+
+  &--lg {
+    width: 32px;
+    height: 32px;
+  }
+
+  &--xl {
+    width: 48px;
+    height: 48px;
+  }
+
+  // 圆形加载器
+  .fl-spinner__circle {
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: var(--fl-radius-full);
+    animation: fl-spin 0.8s linear infinite;
+  }
+
+  // 线条粗细
+  &--thin {
+    .fl-spinner__circle {
+      border-width: 1px;
+    }
+  }
+
+  &--thick {
+    .fl-spinner__circle {
+      border-width: 3px;
+    }
+  }
+
+  // 速度变体
+  &--slow {
+    .fl-spinner__circle {
+      animation-duration: 1.5s;
+    }
+  }
+
+  &--fast {
+    .fl-spinner__circle {
+      animation-duration: 0.5s;
+    }
+  }
+
+  // 颜色变体
+  &--success {
+    color: var(--fl-success-500);
+  }
+
+  &--warning {
+    color: var(--fl-warning-500);
+  }
+
+  &--danger {
+    color: var(--fl-danger-500);
+  }
+
+  &--gray {
+    color: var(--fl-gray-400);
+  }
+}
+
+// 加载动画
+@keyframes fl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

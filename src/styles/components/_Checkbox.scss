@@ -1,0 +1,122 @@
+// ===========================================
+// Checkbox 组件样式
+// ===========================================
+
+.fl-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fl-spacing-sm);
+  cursor: pointer;
+  user-select: none;
+
+  &__input {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--fl-gray-300);
+    border-radius: var(--fl-radius-xs);
+    background-color: #fff;
+    transition: all var(--fl-transition-fast);
+
+    &:hover {
+      border-color: var(--fl-primary-500);
+    }
+  }
+
+  &__inner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: #fff;
+    opacity: 0;
+    transition: opacity var(--fl-transition-fast);
+
+    svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  &__label {
+    font-size: var(--fl-font-size-base);
+    color: var(--fl-gray-700);
+    line-height: 1;
+  }
+
+  // 选中状态
+  &--checked {
+    .fl-checkbox__input {
+      background-color: var(--fl-primary-500);
+      border-color: var(--fl-primary-500);
+    }
+
+    .fl-checkbox__inner {
+      opacity: 1;
+    }
+  }
+
+  // 半选状态
+  &--indeterminate {
+    .fl-checkbox__input {
+      background-color: var(--fl-primary-500);
+      border-color: var(--fl-primary-500);
+    }
+
+    .fl-checkbox__inner {
+      opacity: 1;
+
+      svg {
+        width: 10px;
+        height: 10px;
+      }
+    }
+  }
+
+  // 禁用状态
+  &--disabled {
+    cursor: not-allowed;
+
+    .fl-checkbox__input {
+      background-color: var(--fl-gray-50);
+      border-color: var(--fl-gray-200);
+    }
+
+    .fl-checkbox__label {
+      color: var(--fl-gray-400);
+    }
+
+    &.fl-checkbox--checked {
+      .fl-checkbox__input {
+        background-color: var(--fl-gray-200);
+        border-color: var(--fl-gray-200);
+      }
+    }
+  }
+
+  // 聚焦状态
+  &--focused {
+    .fl-checkbox__input {
+      box-shadow: 0 0 0 3px rgba(91, 127, 214, 0.2);
+    }
+  }
+}
+
+// Checkbox Group
+.fl-checkbox-group {
+  display: flex;
+  gap: var(--fl-spacing-lg);
+
+  &--vertical {
+    flex-direction: column;
+  }
+
+  &--horizontal {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}

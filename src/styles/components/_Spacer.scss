@@ -1,0 +1,75 @@
+// ===========================================
+// Spacer 组件样式
+// ===========================================
+
+.fl-spacer {
+  display: block;
+
+  // 方向
+  &--horizontal {
+    display: inline-block;
+    width: var(--fl-spacing-lg);
+    height: 1px;
+  }
+
+  &--vertical {
+    display: block;
+    width: 100%;
+    height: var(--fl-spacing-lg);
+  }
+
+  // 尺寸变体
+  &--xs {
+    &.fl-spacer--horizontal {
+      width: var(--fl-spacing-xs);
+    }
+    &.fl-spacer--vertical {
+      height: var(--fl-spacing-xs);
+    }
+  }
+
+  &--sm {
+    &.fl-spacer--horizontal {
+      width: var(--fl-spacing-sm);
+    }
+    &.fl-spacer--vertical {
+      height: var(--fl-spacing-sm);
+    }
+  }
+
+  &--md {
+    &.fl-spacer--horizontal {
+      width: var(--fl-spacing-md);
+    }
+    &.fl-spacer--vertical {
+      height: var(--fl-spacing-md);
+    }
+  }
+
+  &--lg {
+    &.fl-spacer--horizontal {
+      width: var(--fl-spacing-lg);
+    }
+    &.fl-spacer--vertical {
+      height: var(--fl-spacing-lg);
+    }
+  }
+
+  &--xl {
+    &.fl-spacer--horizontal {
+      width: var(--fl-spacing-xl);
+    }
+    &.fl-spacer--vertical {
+      height: var(--fl-spacing-xl);
+    }
+  }
+
+  &--2xl {
+    &.fl-spacer--horizontal {
+      width: var(--fl-spacing-2xl);
+    }
+    &.fl-spacer--vertical {
+      height: var(--fl-spacing-2xl);
+    }
+  }
+}

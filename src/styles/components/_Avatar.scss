@@ -1,0 +1,96 @@
+// ===========================================
+// Avatar 组件样式
+// ===========================================
+
+.fl-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--fl-radius-full);
+  background-color: var(--fl-gray-100);
+  color: var(--fl-gray-500);
+  font-size: var(--fl-font-size-lg);
+  font-weight: var(--fl-font-weight-medium);
+  overflow: hidden;
+  vertical-align: middle;
+
+  // 尺寸变体
+  &--xs {
+    width: 24px;
+    height: 24px;
+    font-size: var(--fl-font-size-xs);
+  }
+
+  &--sm {
+    width: 32px;
+    height: 32px;
+    font-size: var(--fl-font-size-sm);
+  }
+
+  &--md {
+    width: 40px;
+    height: 40px;
+  }
+
+  &--lg {
+    width: 48px;
+    height: 48px;
+    font-size: var(--fl-font-size-xl);
+  }
+
+  &--xl {
+    width: 64px;
+    height: 64px;
+    font-size: var(--fl-font-size-2xl);
+  }
+
+  // 形状变体
+  &--circle {
+    border-radius: var(--fl-radius-full);
+  }
+
+  &--square {
+    border-radius: var(--fl-radius-sm);
+  }
+
+  // 图片
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // 图标
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60%;
+    height: 60%;
+  }
+
+  // 文字
+  &__text {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+}
+
+// Avatar Group
+.fl-avatar-group {
+  display: inline-flex;
+  align-items: center;
+
+  .fl-avatar {
+    border: 2px solid #fff;
+    margin-left: -8px;
+
+    &:first-child {
+      margin-left: 0;
+    }
+  }
+}

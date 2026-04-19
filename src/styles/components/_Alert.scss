@@ -1,0 +1,122 @@
+// ===========================================
+// Alert 组件样式
+// ===========================================
+
+.fl-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--fl-spacing-md);
+  padding: var(--fl-spacing-lg);
+  border-radius: var(--fl-radius-sm);
+  font-size: var(--fl-font-size-base);
+  border-left: 3px solid;
+  background-color: var(--fl-gray-50);
+  color: var(--fl-gray-600);
+  line-height: var(--fl-line-height-base);
+
+  // 图标
+  .fl-alert__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: var(--fl-font-size-lg);
+  }
+
+  // 内容
+  .fl-alert__content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .fl-alert__title {
+    font-size: var(--fl-font-size-lg);
+    font-weight: var(--fl-font-weight-semibold);
+    color: var(--fl-gray-900);
+    margin-bottom: var(--fl-spacing-xs);
+    line-height: var(--fl-line-height-tight);
+  }
+
+  .fl-alert__description {
+    font-size: var(--fl-font-size-base);
+    color: var(--fl-gray-600);
+  }
+
+  // 关闭按钮
+  .fl-alert__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    color: var(--fl-gray-400);
+    transition: color var(--fl-transition-fast);
+    flex-shrink: 0;
+
+    &:hover {
+      color: var(--fl-gray-600);
+    }
+  }
+
+  // 信息提示
+  &--info {
+    background-color: var(--fl-info-50);
+    color: var(--fl-gray-700);
+    border-left-color: var(--fl-info-500);
+
+    .fl-alert__icon {
+      color: var(--fl-info-500);
+    }
+  }
+
+  // 成功提示
+  &--success {
+    background-color: var(--fl-success-50);
+    color: #155734;
+    border-left-color: var(--fl-success-500);
+
+    .fl-alert__icon {
+      color: var(--fl-success-500);
+    }
+  }
+
+  // 警告提示
+  &--warning {
+    background-color: var(--fl-warning-50);
+    color: #92400E;
+    border-left-color: var(--fl-warning-500);
+
+    .fl-alert__icon {
+      color: var(--fl-warning-500);
+    }
+  }
+
+  // 错误提示
+  &--danger {
+    background-color: var(--fl-danger-50);
+    color: #991B1B;
+    border-left-color: var(--fl-danger-500);
+
+    .fl-alert__icon {
+      color: var(--fl-danger-500);
+    }
+  }
+
+  // 居中对齐
+  &--center {
+    justify-content: center;
+    text-align: center;
+
+    .fl-alert__content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+  // 无图标
+  &--no-icon {
+    padding-left: var(--fl-spacing-lg);
+  }
+}

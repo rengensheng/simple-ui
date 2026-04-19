@@ -1,0 +1,149 @@
+// ===========================================
+// Table 组件样式
+// ===========================================
+
+.fl-table {
+  display: block;
+  width: 100%;
+  background-color: #fff;
+  border-radius: var(--fl-radius-md);
+  overflow: hidden;
+
+  // 尺寸变体
+  &--sm {
+    .fl-table__inner {
+      font-size: var(--fl-font-size-sm);
+    }
+    .fl-table__header-item,
+    .fl-table__cell {
+      padding: var(--fl-spacing-sm);
+    }
+  }
+
+  &--md {
+    .fl-table__inner {
+      font-size: var(--fl-font-size-base);
+    }
+    .fl-table__header-item,
+    .fl-table__cell {
+      padding: var(--fl-spacing-md);
+    }
+  }
+
+  &--lg {
+    .fl-table__inner {
+      font-size: var(--fl-font-size-lg);
+    }
+    .fl-table__header-item,
+    .fl-table__cell {
+      padding: var(--fl-spacing-lg);
+    }
+  }
+
+  // 边框
+  &--bordered {
+    .fl-table__inner {
+      border: 1px solid var(--fl-gray-200);
+    }
+    .fl-table__header-item,
+    .fl-table__cell {
+      border-right: 1px solid var(--fl-gray-200);
+      &:last-child {
+        border-right: none;
+      }
+    }
+    .fl-table__body tr {
+      border-bottom: 1px solid var(--fl-gray-200);
+    }
+  }
+
+  // 斑马纹
+  &--striped {
+    .fl-table__body tr:nth-child(even) {
+      background-color: var(--fl-gray-50);
+    }
+  }
+
+  // 悬浮效果
+  &--hoverable {
+    .fl-table__body tr:hover {
+      background-color: var(--fl-primary-50);
+    }
+  }
+
+  &__wrapper {
+    width: 100%;
+  }
+
+  &__inner {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  &__header {
+    background-color: var(--fl-gray-50);
+  }
+
+  &__header-item {
+    text-align: left;
+    font-weight: var(--fl-font-weight-semibold);
+    color: var(--fl-gray-700);
+    border-bottom: 1px solid var(--fl-gray-200);
+
+    &--sortable {
+      cursor: pointer;
+    }
+  }
+
+  &__header-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fl-spacing-xs);
+  }
+
+  &__sort-icon {
+    display: inline-flex;
+    color: var(--fl-gray-400);
+    transition: color var(--fl-transition-fast);
+
+    &:hover {
+      color: var(--fl-primary-500);
+    }
+  }
+
+  &__body {
+    tr {
+      transition: background-color var(--fl-transition-fast);
+    }
+  }
+
+  &__cell {
+    color: var(--fl-gray-700);
+    border-bottom: 1px solid var(--fl-gray-100);
+
+    &--ellipsis {
+      .fl-table__cell-ellipsis {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+  }
+
+  &__empty {
+    text-align: center;
+    padding: var(--fl-spacing-xl);
+    color: var(--fl-gray-400);
+  }
+
+  &__loading {
+    position: relative;
+    padding: var(--fl-spacing-xl);
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--fl-spacing-md);
+  }
+}
