@@ -198,17 +198,102 @@
       <section id="layouts" class="docs-section">
         <h2>布局组件</h2>
         <p class="section-desc">Card、Divider、Spacer 等布局相关组件</p>
-        
+
+        <p class="section-desc">Container、Header、Aside、Main、Footer、Row/Col 等布局组件</p>
+
         <div class="demo-block">
-          <h3>Card 卡片</h3>
-          <FlCard title="卡片标题" subtitle="副标题" hoverable>
+          <h3>经典布局</h3>
+          <div class="layout-demo-wrapper" style="height: 300px;">
+            <FlContainer direction="vertical">
+              <FlHeader height="50px">
+                <div class="layout-placeholder">Header 头部</div>
+              </FlHeader>
+              <FlContainer>
+                <FlAside width="150px">
+                  <div class="layout-placeholder">Aside 侧边栏</div>
+                </FlAside>
+                <FlMain>
+                  <div class="layout-placeholder">Main 主内容区</div>
+                </FlMain>
+              </FlContainer>
+              <FlFooter height="40px">
+                <div class="layout-placeholder">Footer 底部</div>
+              </FlFooter>
+            </FlContainer>
+          </div>
+        </div>
+
+        <div class="demo-block">
+          <h3>侧边布局</h3>
+          <div class="layout-demo-wrapper" style="height: 200px;">
+            <FlContainer>
+              <FlAside width="120px">
+                <div class="layout-placeholder">侧边栏</div>
+              </FlAside>
+              <FlContainer direction="vertical">
+                <FlHeader height="40px">
+                  <div class="layout-placeholder">Header</div>
+                </FlHeader>
+                <FlMain>
+                  <div class="layout-placeholder">内容区</div>
+                </FlMain>
+              </FlContainer>
+            </FlContainer>
+          </div>
+        </div>
+
+        <div class="demo-block">
+          <h3>栅格系统 (24列)</h3>
+          <FlRow :gutter="12">
+            <FlCol :span="24"><div class="fl-col-demo">col-24</div></FlCol>
+          </FlRow>
+          <FlRow :gutter="12">
+            <FlCol :span="12"><div class="fl-col-demo">col-12</div></FlCol>
+            <FlCol :span="12"><div class="fl-col-demo">col-12</div></FlCol>
+          </FlRow>
+          <FlRow :gutter="12">
+            <FlCol :span="8"><div class="fl-col-demo">col-8</div></FlCol>
+            <FlCol :span="8"><div class="fl-col-demo">col-8</div></FlCol>
+            <FlCol :span="8"><div class="fl-col-demo">col-8</div></FlCol>
+          </FlRow>
+          <FlRow :gutter="12">
+            <FlCol :span="6"><div class="fl-col-demo">col-6</div></FlCol>
+            <FlCol :span="6"><div class="fl-col-demo">col-6</div></FlCol>
+            <FlCol :span="6"><div class="fl-col-demo">col-6</div></FlCol>
+            <FlCol :span="6"><div class="fl-col-demo">col-6</div></FlCol>
+          </FlRow>
+        </div>
+
+        <div class="demo-block">
+          <h3>栅格偏移</h3>
+          <FlRow :gutter="12">
+            <FlCol :span="6"><div class="fl-col-demo">col-6</div></FlCol>
+            <FlCol :span="6" :offset="6"><div class="fl-col-demo">col-6 offset-6</div></FlCol>
+          </FlRow>
+        </div>
+
+        <div class="demo-block">
+          <h3>对齐方式</h3>
+          <FlRow :gutter="12" justify="center">
+            <FlCol :span="6"><div class="fl-col-demo">居中对齐</div></FlCol>
+            <FlCol :span="6"><div class="fl-col-demo">居中对齐</div></FlCol>
+          </FlRow>
+          <FlRow :gutter="12" justify="end">
+            <FlCol :span="6"><div class="fl-col-demo">右对齐</div></FlCol>
+            <FlCol :span="6"><div class="fl-col-demo">右对齐</div></FlCol>
+          </FlRow>
+          <FlRow :gutter="12" justify="space-between">
+            <FlCol :span="6"><div class="fl-col-demo">space-between</div></FlCol>
+            <FlCol :span="6"><div class="fl-col-demo">space-between</div></FlCol>
+          </FlRow>
+        </div>
+        <FlCard>
             <p>这是卡片的内容区域</p>
             <template #footer>
               <FlButton type="ghost" size="sm">取消</FlButton>
               <FlButton type="primary" size="sm">确认</FlButton>
             </template>
           </FlCard>
-        </div>
 
         <div class="demo-block">
           <h3>Divider 分割线</h3>
@@ -778,5 +863,22 @@ const setTheme = (theme: string) => {
   text-align: center;
   padding: 40px 0;
   color: var(--fl-gray-400);
+}
+
+.layout-demo-wrapper {
+  border: 1px solid var(--fl-gray-200);
+  border-radius: var(--fl-radius-md);
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+.layout-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--fl-gray-500);
+  font-size: 13px;
+  font-weight: 500;
 }
 </style>

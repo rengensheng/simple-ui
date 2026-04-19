@@ -1,0 +1,321 @@
+// ===========================================
+// Layout 布局组件样式 - Fluent Design 风格
+// ===========================================
+
+// Container 容器
+.fl-container {
+  display: flex;
+  flex: 1;
+  flex-direction: row;
+  box-sizing: border-box;
+  min-height: 100vh;
+
+  &--vertical {
+    flex-direction: column;
+  }
+
+  &--fluid {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  // 嵌套容器
+  .fl-container {
+    flex: 1;
+    min-height: auto;
+  }
+}
+
+// Header 头部
+.fl-header {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  padding: 0 24px;
+  background: #fff;
+  border-bottom: 1px solid var(--fl-gray-200);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+// Aside 侧边栏
+.fl-aside {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #fff;
+  border-right: 1px solid var(--fl-gray-200);
+  transition: width 0.3s ease;
+
+  &--collapsed {
+    overflow: hidden;
+    
+    .fl-menu {
+      width: 100%;
+      
+      .fl-menu-item__title,
+      .fl-sub-menu__title-text,
+      .fl-sub-menu__arrow {
+        display: none;
+      }
+    }
+  }
+}
+
+// Main 主内容区
+.fl-main {
+  display: block;
+  flex: 1;
+  flex-basis: auto;
+  box-sizing: border-box;
+  padding: 24px;
+  overflow: auto;
+  background: var(--fl-gray-50);
+}
+
+// Footer 底部
+.fl-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  padding: 0 24px;
+  background: #fff;
+  border-top: 1px solid var(--fl-gray-200);
+  font-size: 14px;
+  color: var(--fl-gray-500);
+}
+
+// ===========================================
+// Row 行组件
+// ===========================================
+.fl-row {
+  display: flex;
+  box-sizing: border-box;
+  margin-left: 0;
+  margin-right: 0;
+
+  // 对齐方式
+  &--justify-start {
+    justify-content: flex-start;
+  }
+
+  &--justify-end {
+    justify-content: flex-end;
+  }
+
+  &--justify-center {
+    justify-content: center;
+  }
+
+  &--justify-space-around {
+    justify-content: space-around;
+  }
+
+  &--justify-space-between {
+    justify-content: space-between;
+  }
+
+  &--justify-space-evenly {
+    justify-content: space-evenly;
+  }
+
+  // 垂直对齐
+  &--align-top {
+    align-items: flex-start;
+  }
+
+  &--align-middle {
+    align-items: center;
+  }
+
+  &--align-bottom {
+    align-items: flex-end;
+  }
+
+  &--align-stretch {
+    align-items: stretch;
+  }
+
+  // 换行
+  &--wrap {
+    flex-wrap: wrap;
+  }
+
+  &--nowrap {
+    flex-wrap: nowrap;
+  }
+}
+
+// ===========================================
+// Col 列组件
+// ===========================================
+.fl-col {
+  box-sizing: border-box;
+  min-height: 1px;
+  flex: 0 0 auto;
+
+  // 基础列宽 (24栅格系统)
+  @for $i from 1 through 24 {
+    &--#{$i} {
+      flex: 0 0 percentage($i / 24);
+      max-width: percentage($i / 24);
+    }
+
+    &--offset-#{$i} {
+      margin-left: percentage($i / 24);
+    }
+
+    &--push-#{$i} {
+      position: relative;
+      left: percentage($i / 24);
+    }
+
+    &--pull-#{$i} {
+      position: relative;
+      right: percentage($i / 24);
+    }
+  }
+
+  // 0 值
+  &--0 {
+    display: none;
+  }
+
+  &--offset-0 {
+    margin-left: 0;
+  }
+
+  &--push-0 {
+    left: auto;
+  }
+
+  &--pull-0 {
+    right: auto;
+  }
+}
+
+// 响应式布局
+// xs < 576px
+@media (max-width: 575px) {
+  @for $i from 0 through 24 {
+    .fl-col--xs-#{$i} {
+      flex: 0 0 percentage($i / 24);
+      max-width: percentage($i / 24);
+    }
+  }
+  .fl-col--xs-0 {
+    display: none;
+  }
+}
+
+// sm >= 576px
+@media (min-width: 576px) {
+  @for $i from 0 through 24 {
+    .fl-col--sm-#{$i} {
+      flex: 0 0 percentage($i / 24);
+      max-width: percentage($i / 24);
+    }
+  }
+  .fl-col--sm-0 {
+    display: none;
+  }
+}
+
+// md >= 768px
+@media (min-width: 768px) {
+  @for $i from 0 through 24 {
+    .fl-col--md-#{$i} {
+      flex: 0 0 percentage($i / 24);
+      max-width: percentage($i / 24);
+    }
+  }
+  .fl-col--md-0 {
+    display: none;
+  }
+}
+
+// lg >= 992px
+@media (min-width: 992px) {
+  @for $i from 0 through 24 {
+    .fl-col--lg-#{$i} {
+      flex: 0 0 percentage($i / 24);
+      max-width: percentage($i / 24);
+    }
+  }
+  .fl-col--lg-0 {
+    display: none;
+  }
+}
+
+// xl >= 1200px
+@media (min-width: 1200px) {
+  @for $i from 0 through 24 {
+    .fl-col--xl-#{$i} {
+      flex: 0 0 percentage($i / 24);
+      max-width: percentage($i / 24);
+    }
+  }
+  .fl-col--xl-0 {
+    display: none;
+  }
+}
+
+// ===========================================
+// 布局示例样式
+// ===========================================
+.fl-layout-demo {
+  .fl-header {
+    background: linear-gradient(135deg, var(--fl-primary-500) 0%, var(--fl-primary-600) 100%);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .fl-aside {
+    background: var(--fl-gray-50);
+  }
+
+  .fl-main {
+    background: var(--fl-gray-100);
+  }
+
+  .fl-footer {
+    background: var(--fl-gray-50);
+    color: var(--fl-gray-600);
+  }
+}
+
+// 布局内容占位
+.layout-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--fl-gray-500);
+  font-size: 14px;
+}
+
+// 栅格演示
+.fl-row + .fl-row {
+  margin-top: 12px;
+}
+
+.fl-col-demo {
+  padding: 12px 0;
+  text-align: center;
+  background: var(--fl-primary-100);
+  border-radius: var(--fl-radius-sm);
+  color: var(--fl-primary-700);
+  font-size: 13px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:nth-child(odd) {
+    background: var(--fl-primary-200);
+  }
+}

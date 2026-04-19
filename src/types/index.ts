@@ -471,3 +471,56 @@ export interface DropdownItemProps extends BaseProps {
   disabled?: boolean
   divided?: boolean
 }
+
+// ===========================================
+// 布局组件类型
+// ===========================================
+
+// Container 容器
+export interface ContainerProps extends BaseProps {
+  direction?: 'horizontal' | 'vertical'
+  fluid?: boolean
+}
+
+// Header 头部
+export interface HeaderProps extends BaseProps {
+  height?: number | string
+}
+
+// Aside 侧边栏
+export interface AsideProps extends BaseProps {
+  width?: number | string
+  collapsed?: boolean
+  collapsedWidth?: number | string
+}
+
+// Main 主内容
+export interface MainProps extends BaseProps {}
+
+// Footer 底部
+export interface FooterProps extends BaseProps {
+  height?: number | string
+}
+
+// Row 行
+export interface RowProps extends BaseProps {
+  gutter?: number
+  justify?: 'start' | 'end' | 'center' | 'space-around' | 'space-between' | 'space-evenly'
+  align?: 'top' | 'middle' | 'bottom' | 'stretch'
+  wrap?: boolean
+  tag?: string
+}
+
+// Col 列
+export interface ColProps extends BaseProps {
+  span?: number
+  offset?: number
+  push?: number
+  pull?: number
+  xs?: number
+  sm?: number
+  md?: number
+  lg?: number
+  xl?: number
+  tag?: string
+}

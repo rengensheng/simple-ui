@@ -39,6 +39,13 @@ import { TimePicker } from './components/TimePicker'
 import { Loading } from './components/Loading'
 import { Menu, MenuItem, SubMenu } from './components/Menu'
 import { Dropdown, DropdownItem } from './components/Dropdown'
+import { Container } from './components/Container'
+import { Header } from './components/Header'
+import { Aside } from './components/Aside'
+import { Main } from './components/Main'
+import { Footer } from './components/Footer'
+import { Row } from './components/Row'
+import { Col } from './components/Col'
 
 // 导出类型
 export * from './types'
@@ -89,7 +96,14 @@ const components: Record<string, unknown>[] = [
   MenuItem,
   SubMenu,
   Dropdown,
-  DropdownItem
+  DropdownItem,
+  Container,
+  Header,
+  Aside,
+  Main,
+  Footer,
+  Row,
+  Col
 ]
 
 // 安装函数
@@ -151,5 +165,12 @@ export {
   MenuItem,
   SubMenu,
   Dropdown,
-  DropdownItem
+  DropdownItem,
+  Container,
+  Header,
+  Aside,
+  Main,
+  Footer,
+  Row,
+  Col
 }

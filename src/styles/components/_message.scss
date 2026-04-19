@@ -1,0 +1,116 @@
+// ===========================================
+// Message 消息提示组件样式 - 居上中
+// ===========================================
+
+.fl-message {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: #fff;
+  border-radius: var(--fl-radius-lg);
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.15),
+    0 2px 6px rgba(0, 0, 0, 0.1);
+  font-size: 14px;
+  z-index: 9999;
+  min-width: 280px;
+  max-width: 400px;
+  transition: all 0.3s ease;
+
+  // 类型颜色
+  &--info {
+    .fl-message__icon {
+      color: var(--fl-primary-500);
+    }
+  }
+
+  &--success {
+    .fl-message__icon {
+      color: var(--fl-success-500);
+    }
+  }
+
+  &--warning {
+    .fl-message__icon {
+      color: var(--fl-warning-500);
+    }
+  }
+
+  &--danger {
+    .fl-message__icon {
+      color: var(--fl-danger-500);
+    }
+  }
+
+  // 图标
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  // 内容
+  &__content {
+    flex: 1;
+    color: var(--fl-gray-700);
+    line-height: 1.5;
+  }
+
+  // 关闭按钮
+  &__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--fl-gray-400);
+    cursor: pointer;
+    transition: color 0.2s;
+
+    &:hover {
+      color: var(--fl-gray-600);
+    }
+  }
+
+  // 居中样式
+  &--center {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+// 动画
+.fl-message-fade-enter-active {
+  animation: fl-message-enter 0.3s ease;
+}
+
+.fl-message-fade-leave-active {
+  animation: fl-message-leave 0.3s ease;
+}
+
+@keyframes fl-message-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes fl-message-leave {
+  from {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+  }
+}
